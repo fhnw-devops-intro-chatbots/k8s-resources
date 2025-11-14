@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: connecting-worlds-config
+  namespace: k8s-resources
+data:
+  chatbot-url: "http://chatbot-service.k8s-resources.svc.cluster.local"
+  connecting-worlds-mode: "production"
