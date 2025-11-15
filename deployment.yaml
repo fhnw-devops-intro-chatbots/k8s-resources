@@ -1,13 +1,32 @@
-stages:
-  - build
-  - push
-
-variables:
-  IMAGE: "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG"
-
-include:
-  - project: 'spd/module/devops/hs25/hs25-group25/components'
-    ref: master
-    file:
-      - 'templates/build.yml'
-      - 'templates/push.yml'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: connecting-worlds
+  namespace: k8s-resources
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: connecting-worlds
+  template:
+    metadata:
+      labels:
+        app: connecting-worlds
+    spec:
+      containers:
+        - name: connecting-worlds
+          image: cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/connecting-worlds:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: connecting-worlds-config
+          env:
+            - name: CHATBOT_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: connecting-worlds-config
+                  key: chatbot-url
+      imagePullSecrets:
+        - name: gitlab-registry-secret
