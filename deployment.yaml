@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: connecting-worlds
-          image: cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/connecting-worlds:latest
+          image: cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/connecting-worlds:main
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
@@ -29,4 +29,5 @@ spec:
                   name: connecting-worlds-config
                   key: chatbot-url
       imagePullSecrets:
-        - name: gitlab-registry-secret
+        - name: registry-secret
+
