@@ -1,0 +1,26 @@
+{{- if .Values.chatbots.christen.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chatbot-christen
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: chatbot-christen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chatbot-christen
+  template:
+    metadata:
+      labels:
+        app: chatbot-christen
+    spec:
+      containers:
+        - name: chatbot-christen
+          image: {{ .Values.chatbots.christen.image }}
+          ports:
+            - containerPort: {{ .Values.chatbots.christen.port }}
+      imagePullSecrets:
+        - name: registry-secret
+{{- end }}

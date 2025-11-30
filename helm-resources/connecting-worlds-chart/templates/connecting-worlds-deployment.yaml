@@ -1,0 +1,35 @@
+{{- if .Values.connectingWorlds.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: connecting-worlds
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: connecting-worlds
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: connecting-worlds
+  template:
+    metadata:
+      labels:
+        app: connecting-worlds
+    spec:
+      volumes:
+        - name: config-volume
+          configMap:
+            name: connecting-worlds
+      containers:
+        - name: connecting-worlds
+          image: {{ .Values.connectingWorlds.image }}
+          ports:
+            - containerPort: {{ .Values.connectingWorlds.port }}
+          env:
+            - name: QUARKUS_CONFIG_LOCATIONS
+              value: "/work/application.yaml"
+          volumeMounts:
+            - name: config-volume
+              mountPath: /work/application.yaml
+              subPath: application.yaml
+{{- end }}

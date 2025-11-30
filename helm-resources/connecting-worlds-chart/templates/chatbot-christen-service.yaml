@@ -1,0 +1,17 @@
+{{- if .Values.chatbots.christen.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-christen
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: chatbot-christen
+spec:
+  selector:
+    app: chatbot-christen
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: {{ .Values.chatbots.christen.port }}   # 8081
+  type: ClusterIP
+{{- end }}

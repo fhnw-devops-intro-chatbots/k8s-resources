@@ -1,0 +1,17 @@
+namespace: stage-dev
+
+chatbots:
+  christen:
+    enabled: true
+    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main"
+    port: 8081
+
+  zimmerli:
+    enabled: true
+    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-zimmerli:v1.1.0"
+    port: 8082
+
+connectingWorlds:
+  enabled: true
+  image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/connecting-worlds:main"
+  port: 8080

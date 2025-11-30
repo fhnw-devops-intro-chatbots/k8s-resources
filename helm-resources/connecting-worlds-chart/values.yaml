@@ -1,0 +1,26 @@
+namespace: k8s-resources
+
+chatbots:
+  christen:
+    enabled: true
+    name: chatbot-christen
+    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main"
+    port: 8081
+
+  zimmerli:
+    enabled: true
+    name: chatbot-zimmerli
+    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-zimmerli:v1.1.0"
+    port: 8082
+
+connectingWorlds:
+  enabled: true
+  name: connecting-worlds
+  image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/connecting-worlds:main"
+  port: 8080
+  config:
+    chatbots:
+      - name: tahm_kench
+        url: "http://chatbot-christen-service.k8s-resources.svc.cluster.local/message/"
+      - name: NPC_Guy
+        url: "http://chatbot-zimmerli-service.k8s-resources.svc.cluster.local/chat?message="

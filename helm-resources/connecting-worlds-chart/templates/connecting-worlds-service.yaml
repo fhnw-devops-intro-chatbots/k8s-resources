@@ -1,0 +1,17 @@
+{{- if .Values.connectingWorlds.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: connecting-worlds-service
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: connecting-worlds
+spec:
+  selector:
+    app: connecting-worlds
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: {{ .Values.connectingWorlds.port }}   # 8080
+  type: ClusterIP
+{{- end }}

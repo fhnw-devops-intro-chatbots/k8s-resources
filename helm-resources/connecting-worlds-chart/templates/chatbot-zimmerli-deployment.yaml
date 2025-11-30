@@ -1,0 +1,26 @@
+{{- if .Values.chatbots.zimmerli.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chatbot-zimmerli
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: chatbot-zimmerli
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chatbot-zimmerli
+  template:
+    metadata:
+      labels:
+        app: chatbot-zimmerli
+    spec:
+      containers:
+        - name: chatbot-zimmerli
+          image: {{ .Values.chatbots.zimmerli.image }}
+          ports:
+            - containerPort: {{ .Values.chatbots.zimmerli.port }}
+      imagePullSecrets:
+        - name: registry-secret
+{{- end }}

@@ -1,0 +1,17 @@
+{{- if .Values.chatbots.zimmerli.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-zimmerli
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: chatbot-zimmerli
+spec:
+  selector:
+    app: chatbot-zimmerli
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: {{ .Values.chatbots.zimmerli.port }}   # 8082
+  type: ClusterIP
+{{- end }}
