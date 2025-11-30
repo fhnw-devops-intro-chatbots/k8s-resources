@@ -30,7 +30,7 @@ spec:
 
           volumeMounts:
             - name: quarkus-config-volume
-              mountPath: /work/application.yaml   # file path OUTSIDE /work/config
+              mountPath: /work/application.yaml
               subPath: application.yaml
 
       imagePullSecrets:
