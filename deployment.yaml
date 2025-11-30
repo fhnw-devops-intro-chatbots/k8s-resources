@@ -13,27 +13,25 @@ spec:
       labels:
         app: connecting-worlds
     spec:
+      volumes:
+        - name: quarkus-config-volume
+          configMap:
+            name: connecting-worlds
+
       containers:
         - name: connecting-worlds
           image: cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/connecting-worlds:main
-          imagePullPolicy: Always
           ports:
             - containerPort: 8080
+
           env:
-            - name: CHATBOT_CHRISTEN_URL
-              valueFrom:
-                configMapKeyRef:
-                  name: connecting-worlds-config
-                  key: chatbot-christen-url
-            - name: CHATBOT_ZIMMERLI_URL
-              valueFrom:
-                configMapKeyRef:
-                  name: connecting-worlds-config
-                  key: chatbot-zimmerli-url
-            - name: CONNECTING_WORLDS_MODE
-              valueFrom:
-                configMapKeyRef:
-                  name: connecting-worlds-config
-                  key: connecting-worlds-mode
+            - name: QUARKUS_CONFIG_LOCATIONS
+              value: "/work/application.yaml"
+
+          volumeMounts:
+            - name: quarkus-config-volume
+              mountPath: /work/application.yaml   # file path OUTSIDE /work/config
+              subPath: application.yaml
+
       imagePullSecrets:
         - name: registry-secret

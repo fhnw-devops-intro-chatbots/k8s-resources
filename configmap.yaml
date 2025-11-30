@@ -1,9 +1,13 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: connecting-worlds-config
+  name: connecting-worlds
   namespace: k8s-resources
 data:
-  chatbot-christen-url:  "http://service-christen.k8s-resources.svc.cluster.local/message/"
-  chatbot-zimmerli-url:  "http://service-zimmerli.k8s-resources.svc.cluster.local/chat?message="
-  connecting-worlds-mode: "production"
+  application.yaml: |-
+    app:
+      chatbots:
+        - name: tahm_kench
+          url:  http://service-christen.k8s-resources.svc.cluster.local/message/
+        - name: NPC_Guy
+          url:  http://service-zimmerli.k8s-resources.svc.cluster.local/chat?message=
