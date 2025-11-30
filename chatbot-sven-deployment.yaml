@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chatbot-sven
+  namespace: k8s-resources
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chatbot-sven
+  template:
+    metadata:
+      labels:
+        app: chatbot-sven
+    spec:
+      containers:
+        - name: chatbot-sven
+          image: cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8081
+      imagePullSecrets:
+        - name: registry-secret

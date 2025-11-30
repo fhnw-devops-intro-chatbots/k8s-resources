@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chatbot-dani
+  namespace: k8s-resources
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chatbot-dani
+  template:
+    metadata:
+      labels:
+        app: chatbot-dani
+    spec:
+      containers:
+        - name: chatbot-dani
+          image: cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-zimmerli:v1.1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8082
+      imagePullSecrets:
+        - name: registry-secret

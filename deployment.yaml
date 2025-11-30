@@ -19,15 +19,21 @@ spec:
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
-          envFrom:
-            - configMapRef:
-                name: connecting-worlds-config
           env:
-            - name: CHATBOT_URL
+            - name: CHATBOT_SVEN_URL
               valueFrom:
                 configMapKeyRef:
                   name: connecting-worlds-config
-                  key: chatbot-url
+                  key: chatbot-sven-url
+            - name: CHATBOT_DANI_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: connecting-worlds-config
+                  key: chatbot-dani-url
+            - name: CONNECTING_WORLDS_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: connecting-worlds-config
+                  key: connecting-worlds-mode
       imagePullSecrets:
         - name: registry-secret
-
