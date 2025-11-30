@@ -20,16 +20,16 @@ spec:
           ports:
             - containerPort: 8080
           env:
-            - name: CHATBOT_SVEN_URL
+            - name: CHATBOT_CHRISTEN_URL
               valueFrom:
                 configMapKeyRef:
                   name: connecting-worlds-config
-                  key: chatbot-sven-url
-            - name: CHATBOT_DANI_URL
+                  key: chatbot-christen-url
+            - name: CHATBOT_ZIMMERLI_URL
               valueFrom:
                 configMapKeyRef:
                   name: connecting-worlds-config
-                  key: chatbot-dani-url
+                  key: chatbot-zimmerli-url
             - name: CONNECTING_WORLDS_MODE
               valueFrom:
                 configMapKeyRef:

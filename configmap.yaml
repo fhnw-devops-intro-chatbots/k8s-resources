@@ -4,6 +4,6 @@ metadata:
   name: connecting-worlds-config
   namespace: k8s-resources
 data:
-  chatbot-sven-url:  "http://chatbot-sven-service.k8s-resources.svc.cluster.local/message/"
-  chatbot-dani-url:  "http://chatbot-dani-service.k8s-resources.svc.cluster.local/chat?message="
+  chatbot-christen-url:  "http://service-christen.k8s-resources.svc.cluster.local/message/"
+  chatbot-zimmerli-url:  "http://service-zimmerli.k8s-resources.svc.cluster.local/chat?message="
   connecting-worlds-mode: "production"

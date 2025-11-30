@@ -1,23 +1,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: chatbot-sven
+  name: chatbot-zimmerli
   namespace: k8s-resources
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: chatbot-sven
+      app: chatbot-zimmerli
   template:
     metadata:
       labels:
-        app: chatbot-sven
+        app: chatbot-zimmerli
     spec:
       containers:
-        - name: chatbot-sven
-          image: cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main
+        - name: chatbot-zimmerli
+          image: cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-zimmerli:v1.1.0
           imagePullPolicy: Always
           ports:
-            - containerPort: 8081
+            - containerPort: 8082
       imagePullSecrets:
         - name: registry-secret
