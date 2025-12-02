@@ -16,11 +16,18 @@ spec:
       labels:
         app: chatbot-zimmerli
     spec:
+      imagePullSecrets:
+        - name: registry-secret
       containers:
         - name: chatbot-zimmerli
           image: {{ .Values.chatbots.zimmerli.image }}
           ports:
             - containerPort: {{ .Values.chatbots.zimmerli.port }}
-      imagePullSecrets:
-        - name: registry-secret
+          resources:
+            requests:
+              cpu: {{ .Values.resources.chatbot.requests.cpu }}
+              memory: {{ .Values.resources.chatbot.requests.memory }}
+            limits:
+              cpu: {{ .Values.resources.chatbot.limits.cpu }}
+              memory: {{ .Values.resources.chatbot.limits.memory }}
 {{- end }}

@@ -24,3 +24,20 @@ connectingWorlds:
         url: "http://chatbot-christen-service.k8s-resources.svc.cluster.local/message/"
       - name: NPC_Guy
         url: "http://chatbot-zimmerli-service.k8s-resources.svc.cluster.local/chat?message="
+
+resources:
+  chatbot:
+    requests:
+      cpu: "5m"
+      memory: "32Mi"
+    limits:
+      cpu: "50m"
+      memory: "128Mi"
+
+  connectingWorlds:
+    requests:
+      cpu: "10m"
+      memory: "64Mi"
+    limits:
+      cpu: "100m"
+      memory: "256Mi"

@@ -16,6 +16,8 @@ spec:
       labels:
         app: connecting-worlds
     spec:
+      imagePullSecrets:
+        - name: registry-secret
       volumes:
         - name: config-volume
           configMap:
@@ -25,6 +27,13 @@ spec:
           image: {{ .Values.connectingWorlds.image }}
           ports:
             - containerPort: {{ .Values.connectingWorlds.port }}
+          resources:
+            requests:
+              cpu: {{ .Values.resources.chatbot.requests.cpu }}
+              memory: {{ .Values.resources.chatbot.requests.memory }}
+            limits:
+              cpu: {{ .Values.resources.chatbot.limits.cpu }}
+              memory: {{ .Values.resources.chatbot.limits.memory }}
           env:
             - name: QUARKUS_CONFIG_LOCATIONS
               value: "/work/application.yaml"

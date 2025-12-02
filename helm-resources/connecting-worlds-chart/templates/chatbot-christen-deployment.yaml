@@ -16,11 +16,18 @@ spec:
       labels:
         app: chatbot-christen
     spec:
+      imagePullSecrets:
+        - name: registry-secret
       containers:
         - name: chatbot-christen
           image: {{ .Values.chatbots.christen.image }}
           ports:
             - containerPort: {{ .Values.chatbots.christen.port }}
-      imagePullSecrets:
-        - name: registry-secret
+          resources:
+            requests:
+              cpu: {{ .Values.resources.chatbot.requests.cpu }}
+              memory: {{ .Values.resources.chatbot.requests.memory }}
+            limits:
+              cpu: {{ .Values.resources.chatbot.limits.cpu }}
+              memory: {{ .Values.resources.chatbot.limits.memory }}
 {{- end }}
