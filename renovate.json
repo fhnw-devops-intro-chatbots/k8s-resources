@@ -1,0 +1,6 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>spd/module/devops/hs25/hs25-group25/renovate-config"
+  ]
+}
