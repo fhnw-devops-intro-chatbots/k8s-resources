@@ -12,6 +12,14 @@ chatbots:
     name: chatbot-zimmerli
     image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-zimmerli:v1.1.0"
     port: 8082
+    livenessProbe:
+      path: /q/health/live
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    readinessProbe:
+      path: /q/health/ready
+      initialDelaySeconds: 2
+      periodSeconds: 5
 
 connectingWorlds:
   enabled: true
