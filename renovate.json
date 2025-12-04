@@ -8,7 +8,16 @@
       "fileMatch": ["helm-resources/connecting-worlds-chart/values-dev\\.yaml$"],
       "matchStrings": ["image:\\s+\"(?<depName>.+):(?<currentValue>v?[0-9]+\\.[0-9]+\\.[0-9]+)\""],
       "datasourceTemplate": "docker",
-      "depNameTemplate": "{{depName}}",
+      "depNameTemplate": "{{depName}}-{{{file}}}",
+      "versioningTemplate": "semver"
+    },
+    {
+      "fileMatch": [
+        "helm-resources/connecting-worlds-chart/values-prod\\.yaml$",
+        "helm-resources/connecting-worlds-chart/values\\.yaml$"],
+      "matchStrings": ["image:\\s+\"(?<depName>.+):(?<currentValue>v?[0-9]+\\.[0-9]+\\.[0-9]+)\""],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "{{depName}}-{{{file}}}",
       "versioningTemplate": "semver"
     }
   ],
@@ -18,6 +27,11 @@
       "automerge": true,
       "automergeType": "branch",
       "groupName": "dev-images"
+    },
+    {
+      "matchFiles": ["helm-resources/connecting-worlds-chart/values-prod\\.yaml$"],
+      "automerge": false,
+      "groupName": "prod-images"
     }
   ]
 }
