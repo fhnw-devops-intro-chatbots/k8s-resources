@@ -3,13 +3,6 @@
   "extends": [
     "local>spd/module/devops/hs25/hs25-group25/renovate-config"
   ],
-  "hostRules": [
-    {
-      "matchHost": "cr.gitlab.fhnw.ch",
-      "username": "oauth2",
-      "token": "${RENOVATE_TOKEN}"
-    }
-  ],
   "regexManagers": [
     {
       "fileMatch": [
