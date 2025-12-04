@@ -22,11 +22,13 @@
     {
       "matchFiles": ["helm-resources/connecting-worlds-chart/values-dev\\.yaml$"],
       "automerge": true,
-      "automergeType": "branch"
+      "automergeType": "branch",
+      "groupName": "dev-images"
     },
     {
       "matchFiles": ["helm-resources/connecting-worlds-chart/values-prod\\.yaml$"],
-      "automerge": false
+      "automerge": false,
+      "groupName": "prod-images"
     }
   ]
 }
