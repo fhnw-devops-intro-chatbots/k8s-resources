@@ -6,6 +6,7 @@
   "hostRules": [
     {
       "matchHost": "cr.gitlab.fhnw.ch",
+      "username": "oauth2",
       "token": "${RENOVATE_TOKEN}"
     }
   ],
