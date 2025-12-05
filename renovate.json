@@ -15,6 +15,8 @@
   "packageRules": [
     {
       "matchFiles": ["helm-resources/connecting-worlds-chart/values-dev\\.yaml$"],
+      "platformAutomerge": true,
+      "gitLabIgnoreApprovals": true,
       "automerge": true,
       "automergeType": "branch",
       "groupName": "dev-images",
