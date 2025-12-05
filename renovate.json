@@ -8,7 +8,7 @@
       "fileMatch": ["helm-resources/connecting-worlds-chart/values-dev\\.yaml$"],
       "matchStrings": ["image:\\s+\"(?<depName>.+):(?<currentValue>v?[0-9]+\\.[0-9]+\\.[0-9]+)\""],
       "datasourceTemplate": "docker",
-      "depNameTemplate": "{{depName}}-dev",
+      "depNameTemplate": "{{depName}}",
       "versioningTemplate": "semver"
     }
   ],
