@@ -14,7 +14,7 @@
   ],
   "packageRules": [
     {
-      "matchFiles": ["helm-resources/connecting-worlds-chart/values-dev\\.yaml$"],
+      "matchFiles": ["values-dev.yaml"],
       "matchManagers": ["regex"],
       "platformAutomerge": true,
       "gitLabIgnoreApprovals": true,
