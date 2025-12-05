@@ -25,10 +25,10 @@
     },
     {
       "matchFiles": [
-        "helm-resources/connecting-worlds-chart/values-prod\\.yaml$",
-        "helm-resources/connecting-worlds-chart/values\\.yaml$"
+        "helm-resources/connecting-worlds-chart/values.yaml",
+        "helm-resources/connecting-worlds-chart/values-prod.yaml"
       ],
-      "enabled": false
+      "automerge": false
     }
   ]
 }
