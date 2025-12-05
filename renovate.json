@@ -5,7 +5,11 @@
   ],
   "regexManagers": [
     {
-      "fileMatch": ["helm-resources/connecting-worlds-chart/values-dev\\.yaml$"],
+      "fileMatch": [
+        "helm-resources/connecting-worlds-chart/values.yaml",
+        "helm-resources/connecting-worlds-chart/values-dev.yaml",
+        "helm-resources/connecting-worlds-chart/values-prod.yaml"
+      ],
       "matchStrings": ["image:\\s+\"(?<depName>.+):(?<currentValue>v?[0-9]+\\.[0-9]+\\.[0-9]+)\""],
       "datasourceTemplate": "docker",
       "depNameTemplate": "{{depName}}",
@@ -28,6 +32,8 @@
         "helm-resources/connecting-worlds-chart/values.yaml",
         "helm-resources/connecting-worlds-chart/values-prod.yaml"
       ],
+      "matchManagers": ["regex"],
+      "groupName": "prod-images",
       "automerge": false
     }
   ]
