@@ -18,7 +18,7 @@
       "platformAutomerge": true,
       "gitLabIgnoreApprovals": true,
       "automerge": true,
-      "automergeType": "branch",
+      "automergeType": "merge",
       "groupName": "dev-images",
       "branchConcurrentLimit": 0
     },
