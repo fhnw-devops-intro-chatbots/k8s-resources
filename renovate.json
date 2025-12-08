@@ -3,6 +3,9 @@
   "extends": [
     "local>spd/module/devops/hs25/hs25-group25/renovate-config"
   ],
+  "helm-values": {
+    "enabled": false
+  },
   "regexManagers": [
     {
       "fileMatch": [
