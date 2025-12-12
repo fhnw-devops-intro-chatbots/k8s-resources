@@ -3,7 +3,7 @@ namespace: stage-dev
 chatbots:
   christen:
     enabled: true
-    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main@sha256:65d9facb56988491cedf14fe913b8cc7e148794b8e02a8374933223a7a053736"
+    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main@sha256:09c566ec064917d9ab9d11a5fb1c660bd85f00b1b7236f76019c5094e7b1225b"
     port: 8081
 
   zimmerli:
