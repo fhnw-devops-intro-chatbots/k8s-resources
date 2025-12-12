@@ -3,7 +3,7 @@ namespace: stage-dev
 chatbots:
   christen:
     enabled: true
-    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main" #TODO: add custom prod and dev tags
+    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main@sha256:3ea4565327df66fa41eb5ccd3b7d3db3986a649c23a2d5116fcfc7a7d90e03e1" #TODO: add custom prod and dev tags
     port: 8081
 
   zimmerli:
