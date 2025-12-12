@@ -15,11 +15,11 @@ chatbots:
     livenessProbe:
       path: /q/health/live
       initialDelaySeconds: 5
-      periodSeconds: 10
+      failureThreshold: 10
     readinessProbe:
       path: /q/health/ready
-      initialDelaySeconds: 2
-      periodSeconds: 5
+      initialDelaySeconds: 5
+      failureThreshold: 10
 
 connectingWorlds:
   enabled: true

@@ -30,4 +30,18 @@ spec:
             limits:
               cpu: {{ .Values.resources.chatbot.limits.cpu }}
               memory: {{ .Values.resources.chatbot.limits.memory }}
+          livenessProbe:
+            initialDelaySeconds: {{.Values.chatbots.zimmerli.livenessProbe.initialDelaySeconds}}
+            failureThreshold: {{.Values.chatbots.zimmerli.livenessProbe.failureThreshold}}
+            httpGet:
+              path: {{.Values.chatbots.zimmerli.livenessProbe.path}}
+              port: {{.Values.chatbots.zimmerli.port}}
+              scheme: HTTP
+          readinessProbe:
+            initialDelaySeconds: {{.Values.chatbots.zimmerli.readinessProbe.initialDelaySeconds}}
+            failureThreshold: {{.Values.chatbots.zimmerli.readinessProbe.failureThreshold}}
+            httpGet:
+              path: {{.Values.chatbots.zimmerli.readinessProbe.path}}
+              port: {{.Values.chatbots.zimmerli.port}}
+              scheme: HTTP
 {{- end }}
