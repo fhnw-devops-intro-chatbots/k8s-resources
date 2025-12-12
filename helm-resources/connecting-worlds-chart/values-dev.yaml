@@ -8,7 +8,7 @@ chatbots:
 
   zimmerli:
     enabled: true
-    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-zimmerli:main@sha256:f9f15cc91ea3a28ce5631ef730bd8e465dfc13763cc36ca797786f098a0aeef0"
+    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-zimmerli:main@sha256:a8e71221f4cefa9fb72233ccaf70b3d1a6bb59ef9f4d5da6ea8153c98fb11a0e"
     port: 8082
 
 connectingWorlds:
