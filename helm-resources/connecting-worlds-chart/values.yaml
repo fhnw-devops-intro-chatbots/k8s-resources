@@ -4,7 +4,7 @@ chatbots:
   christen:
     enabled: true
     name: chatbot-christen
-    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main@sha256:880acbf4f233bc97beec305ba5282d5e90decab35cc576ee48172438b11d3e7a"
+    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main@sha256:65d9facb56988491cedf14fe913b8cc7e148794b8e02a8374933223a7a053736"
     port: 8081
     livenessProbe:
       path: /health/live
