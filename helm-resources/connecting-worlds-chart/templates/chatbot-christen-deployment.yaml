@@ -30,4 +30,18 @@ spec:
             limits:
               cpu: {{ .Values.resources.chatbot.limits.cpu }}
               memory: {{ .Values.resources.chatbot.limits.memory }}
+          livenessProbe:
+            initialDelaySeconds: {{ .Values.chatbots.christen.livenessProbe.initialDelaySeconds }}
+            failureThreshold: {{ .Values.chatbots.christen.livenessProbe.failureThreshold }}
+            httpGet:
+              path: {{ .Values.chatbots.christen.livenessProbe.path }}
+              port: {{ .Values.chatbots.christen.port }}
+              scheme: HTTP
+          readinessProbe:
+            initialDelaySeconds: {{ .Values.chatbots.christen.readinessProbe.initialDelaySeconds }}
+            failureThreshold: {{ .Values.chatbots.christen.readinessProbe.failureThreshold }}
+            httpGet:
+              path: {{ .Values.chatbots.christen.readinessProbe.path }}
+              port: {{ .Values.chatbots.christen.port }}
+              scheme: HTTP
 {{- end }}
