@@ -9,9 +9,8 @@ chatbots:
     # Logical name used for Deployment, Service and release identification
     name: chatbot-christen
     # Image reference is provided via values.yaml and can differ per stage (e.g. staging vs prod)
-    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main@sha256:880acbf4f233bc97beec305ba5282d5e90decab35cc576ee48172438b11d3e7a"
+    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main@sha256:09c566ec064917d9ab9d11a5fb1c660bd85f00b1b7236f76019c5094e7b1225b"
     port: 8081
-    # Liveness probe ensures failed pods are restarted by Kubernetes
     livenessProbe:
       path: /health/live
       initialDelaySeconds: 5

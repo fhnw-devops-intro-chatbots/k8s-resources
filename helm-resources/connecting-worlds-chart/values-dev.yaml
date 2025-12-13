@@ -7,7 +7,7 @@ chatbots:
     # Enabled for the dev stage; can be disabled in other stage values files
     enabled: true
     # Dev-stage image reference; may differ from other stages (e.g. prod)
-    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main@sha256:880acbf4f233bc97beec305ba5282d5e90decab35cc576ee48172438b11d3e7a"
+    image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main@sha256:09c566ec064917d9ab9d11a5fb1c660bd85f00b1b7236f76019c5094e7b1225b"
     # Container port exposed by the chatbot service in the dev environment
     port: 8081
 
