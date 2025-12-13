@@ -1,13 +1,25 @@
 {{- if .Values.chatbots.christen.enabled }}
+# Deployment for the "chatbot-christen" service.
+# This resource is created conditionally based on stage-specific values.yaml.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  # Name is fixed and reused across stages; namespace separates environments
   name: chatbot-christen
+  # Namespace is injected from values.yaml to support staged deployments
   namespace: {{ .Values.namespace }}
   labels:
     app: chatbot-christen
 spec:
-  replicas: 1
+  # Replica count chosen to support rolling updates without downtime
+  replicas: 2
+  # RollingUpdate strategy ensures staged and production deployments
+  # are updated without service interruption
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: chatbot-christen
@@ -16,13 +28,17 @@ spec:
       labels:
         app: chatbot-christen
     spec:
+      # Image pull secret used to access the private container registry
       imagePullSecrets:
         - name: registry-secret
       containers:
         - name: chatbot-christen
+          # Container image is injected via stage-specific values.yaml
           image: {{ .Values.chatbots.christen.image }}
           ports:
             - containerPort: {{ .Values.chatbots.christen.port }}
+          # Resource requests and limits are defined centrally in values.yaml
+          # to allow stage-specific tuning without modifying templates
           resources:
             requests:
               cpu: {{ .Values.resources.chatbot.requests.cpu }}
@@ -30,6 +46,7 @@ spec:
             limits:
               cpu: {{ .Values.resources.chatbot.limits.cpu }}
               memory: {{ .Values.resources.chatbot.limits.memory }}
+          # Liveness probe allows Kubernetes to restart unhealthy pods
           livenessProbe:
             initialDelaySeconds: {{ .Values.chatbots.christen.livenessProbe.initialDelaySeconds }}
             failureThreshold: {{ .Values.chatbots.christen.livenessProbe.failureThreshold }}
@@ -37,6 +54,8 @@ spec:
               path: {{ .Values.chatbots.christen.livenessProbe.path }}
               port: {{ .Values.chatbots.christen.port }}
               scheme: HTTP
+          # Readiness probe ensures traffic is only routed to ready pods
+          # which is critical for staged rollouts
           readinessProbe:
             initialDelaySeconds: {{ .Values.chatbots.christen.readinessProbe.initialDelaySeconds }}
             failureThreshold: {{ .Values.chatbots.christen.readinessProbe.failureThreshold }}

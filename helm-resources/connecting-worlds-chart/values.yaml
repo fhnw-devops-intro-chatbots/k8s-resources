@@ -1,21 +1,29 @@
+# Kubernetes namespace used by this Helm release.
+# A dedicated namespace per stage (e.g. staging) ensures isolation between environments.
 namespace: k8s-resources
 
 chatbots:
   christen:
+    # Enable flag allows this chatbot to be toggled per stage via stage-specific values.yaml
     enabled: true
+    # Logical name used for Deployment, Service and release identification
     name: chatbot-christen
+    # Image reference is provided via values.yaml and can differ per stage (e.g. staging vs prod)
     image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main@sha256:880acbf4f233bc97beec305ba5282d5e90decab35cc576ee48172438b11d3e7a"
     port: 8081
+    # Liveness probe ensures failed pods are restarted by Kubernetes
     livenessProbe:
       path: /health/live
       initialDelaySeconds: 5
       failureThreshold: 10
-      readinessProbe:
-        path: /health/ready
-        initialDelaySeconds: 5
-        failureThreshold: 10
+    # Readiness probe ensures traffic is only routed to ready pods during rollout
+    readinessProbe:
+      path: /health/ready
+      initialDelaySeconds: 5
+      failureThreshold: 10
 
   zimmerli:
+    # Second chatbot instance, enabled and configured independently for staged deployment
     enabled: true
     name: chatbot-zimmerli
     image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-zimmerli:main@sha256:a8e71221f4cefa9fb72233ccaf70b3d1a6bb59ef9f4d5da6ea8153c98fb11a0e"
@@ -30,19 +38,28 @@ chatbots:
       failureThreshold: 10
 
 connectingWorlds:
+  # Core service connecting multiple chatbots; deployed via the same Helm release
   enabled: true
   name: connecting-worlds
+  # Image configurable per stage through stage-specific values.yaml
   image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/connecting-worlds:main"
   port: 8080
   config:
+    # Internal service URLs reference Kubernetes Services within the same namespace
     chatbots:
       - name: tahm_kench
         url: "http://chatbot-christen-service.k8s-resources.svc.cluster.local/message/"
       - name: NPC_Guy
         url: "http://chatbot-zimmerli-service.k8s-resources.svc.cluster.local/chat?message="
 
+# Resource configuration is centralized in values.yaml and reused by all Deployments.
+# This allows stage-specific tuning (e.g. staging vs production) without modifying templates.
 resources:
   chatbot:
+    # Measured via kubectl top pod / docker stats during staging deployment.
+    # CPU ~1–3m, Memory ~20–25Mi steady.
+    # requests slightly above baseline, limits allow short spikes.
+    # → Results in Burstable QoS, suitable for staging workloads.
     requests:
       cpu: "5m"
       memory: "32Mi"
@@ -51,6 +68,10 @@ resources:
       memory: "128Mi"
 
   connectingWorlds:
+    # Measured via kubectl top pod during staged multi-chatbot interaction.
+    # CPU ~5–10m, Memory ~50–70Mi.
+    # Higher baseline due to routing and aggregation logic.
+    # → Burstable QoS, balancing stability and resource efficiency.
     requests:
       cpu: "10m"
       memory: "64Mi"

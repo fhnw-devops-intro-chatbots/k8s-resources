@@ -1,17 +1,26 @@
+# Stage-specific values file for the development environment.
+# This file is used with Helm to deploy a separate staged release.
 namespace: stage-dev
 
 chatbots:
   christen:
+    # Enabled for the dev stage; can be disabled in other stage values files
     enabled: true
+    # Dev-stage image reference; may differ from other stages (e.g. prod)
     image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:main@sha256:880acbf4f233bc97beec305ba5282d5e90decab35cc576ee48172438b11d3e7a"
+    # Container port exposed by the chatbot service in the dev environment
     port: 8081
 
   zimmerli:
+    # Second chatbot enabled for the dev stage
     enabled: true
+    # Image configurable per stage via this values file
     image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-zimmerli:main@sha256:a8e71221f4cefa9fb72233ccaf70b3d1a6bb59ef9f4d5da6ea8153c98fb11a0e"
     port: 8082
 
 connectingWorlds:
+  # Connecting service enabled for staged deployment
   enabled: true
+  # Stage-specific image used for development testing
   image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/connecting-worlds:main"
   port: 8080

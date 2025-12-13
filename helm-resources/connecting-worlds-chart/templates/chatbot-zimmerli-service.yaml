@@ -1,17 +1,27 @@
 {{- if .Values.chatbots.zimmerli.enabled }}
+# Kubernetes Service for the chatbot-zimmerli Deployment.
+# Created conditionally via Helm to support staged environments.
 apiVersion: v1
 kind: Service
 metadata:
+  # Stable service name used for internal service discovery
   name: service-zimmerli
+  # Namespace is injected from stage-specific values.yaml
   namespace: {{ .Values.namespace }}
   labels:
     app: chatbot-zimmerli
 spec:
+  # Selector matches the labels of the chatbot-zimmerli pods
+  # ensuring stable routing during rolling updates
   selector:
     app: chatbot-zimmerli
   ports:
+    # Cluster-internal service port
     - protocol: TCP
       port: 80
+      # Target port maps to the container port defined per stage in values.yaml
       targetPort: {{ .Values.chatbots.zimmerli.port }}   # 8082
+  # ClusterIP restricts access to in-cluster communication,
+  # which is appropriate for staged microservice deployments
   type: ClusterIP
 {{- end }}

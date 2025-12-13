@@ -1,17 +1,26 @@
+# Stage-specific values file for the production environment.
+# Used to deploy the production Helm release into a dedicated namespace.
 namespace: stage-prod
 
 chatbots:
   christen:
+    # Enabled for production deployment
     enabled: true
+    # Production image uses a fixed, versioned tag to ensure reproducible releases
     image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-christen:v1.0.5"
+    # Container port exposed by the production chatbot service
     port: 8081
 
   zimmerli:
+    # Second chatbot enabled in production
     enabled: true
+    # Versioned image tag ensures controlled and stable production rollout
     image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/service-zimmerli:v1.2.0"
     port: 8082
 
 connectingWorlds:
+  # Core connecting service deployed as part of the production Helm release
   enabled: true
+  # Uses a shared image reference; can be versioned independently if required
   image: "cr.gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group25/connecting-worlds:main"
   port: 8080

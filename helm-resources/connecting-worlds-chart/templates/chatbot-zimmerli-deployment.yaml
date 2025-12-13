@@ -1,13 +1,24 @@
 {{- if .Values.chatbots.zimmerli.enabled }}
+# Deployment for the "chatbot-zimmerli" service.
+# Created conditionally via Helm to support staged releases.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  # Fixed resource name; namespace separation distinguishes stages
   name: chatbot-zimmerli
+  # Namespace is injected from the stage-specific values.yaml
   namespace: {{ .Values.namespace }}
   labels:
     app: chatbot-zimmerli
 spec:
-  replicas: 1
+  # Two replicas enable rolling updates without downtime
+  replicas: 2
+  # RollingUpdate strategy ensures clean staged and production upgrades
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: chatbot-zimmerli
@@ -16,13 +27,17 @@ spec:
       labels:
         app: chatbot-zimmerli
     spec:
+      # Secret used to pull images from the private registry
       imagePullSecrets:
         - name: registry-secret
       containers:
         - name: chatbot-zimmerli
+          # Image is configured via values.yaml and varies per stage
           image: {{ .Values.chatbots.zimmerli.image }}
           ports:
             - containerPort: {{ .Values.chatbots.zimmerli.port }}
+          # Resource requests and limits are centrally defined
+          # to keep the Helm template clean and reusable across stages
           resources:
             requests:
               cpu: {{ .Values.resources.chatbot.requests.cpu }}
@@ -30,6 +45,7 @@ spec:
             limits:
               cpu: {{ .Values.resources.chatbot.limits.cpu }}
               memory: {{ .Values.resources.chatbot.limits.memory }}
+          # Liveness probe enables automatic restart of unhealthy pods
           livenessProbe:
             initialDelaySeconds: {{.Values.chatbots.zimmerli.livenessProbe.initialDelaySeconds}}
             failureThreshold: {{.Values.chatbots.zimmerli.livenessProbe.failureThreshold}}
@@ -37,6 +53,8 @@ spec:
               path: {{.Values.chatbots.zimmerli.livenessProbe.path}}
               port: {{.Values.chatbots.zimmerli.port}}
               scheme: HTTP
+          # Readiness probe ensures traffic is only routed to ready pods,
+          # which is essential for staged rolling deployments
           readinessProbe:
             initialDelaySeconds: {{.Values.chatbots.zimmerli.readinessProbe.initialDelaySeconds}}
             failureThreshold: {{.Values.chatbots.zimmerli.readinessProbe.failureThreshold}}

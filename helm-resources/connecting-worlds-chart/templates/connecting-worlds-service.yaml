@@ -1,17 +1,27 @@
 {{- if .Values.connectingWorlds.enabled }}
+# Kubernetes Service for the connecting-worlds Deployment.
+# Created conditionally via Helm to support staged environments.
 apiVersion: v1
 kind: Service
 metadata:
+  # Stable service name used for in-cluster communication
   name: connecting-worlds-service
+  # Namespace is injected from the stage-specific values.yaml
   namespace: {{ .Values.namespace }}
   labels:
     app: connecting-worlds
 spec:
+  # Selector matches the labels of the connecting-worlds pods,
+  # enabling stable routing during rolling updates
   selector:
     app: connecting-worlds
   ports:
+    # Cluster-internal service port
     - protocol: TCP
       port: 80
+      # Target port maps to the container port defined per stage in values.yaml
       targetPort: {{ .Values.connectingWorlds.port }}   # 8080
+  # ClusterIP exposes the service only inside the cluster,
+  # which is suitable for staged microservice deployments
   type: ClusterIP
 {{- end }}

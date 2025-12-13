@@ -1,16 +1,26 @@
+# ConfigMap for the connecting-worlds application.
+# This resource is managed by Helm and deployed per stage via values.yaml.
 apiVersion: v1
 kind: ConfigMap
 metadata:
+  # Fixed ConfigMap name reused across stages; namespace separates environments
   name: connecting-worlds
+  # Namespace is injected from the stage-specific values.yaml
   namespace: {{ .Values.namespace }}
   labels:
+    # Standard Kubernetes app label
     app.kubernetes.io/name: connecting-worlds
+    # Indicates this resource is managed by Helm
     app.kubernetes.io/managed-by: Helm
 data:
+  # Application configuration injected into the container at runtime.
+  # Values are rendered from values.yaml to support staged deployments.
   application.yaml: |-
     app:
       chatbots:
         {{- range .Values.connectingWorlds.config.chatbots }}
+        # Chatbot endpoints are defined per stage and resolved via
+        # in-cluster Kubernetes Services within the same namespace
         - name: {{ .name }}
           url: {{ .url }}
         {{- end }}

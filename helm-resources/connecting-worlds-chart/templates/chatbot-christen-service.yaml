@@ -1,17 +1,28 @@
 {{- if .Values.chatbots.christen.enabled }}
+# Kubernetes Service for the chatbot-christen Deployment.
+# This Service is created conditionally based on stage-specific values.yaml.
 apiVersion: v1
 kind: Service
 metadata:
+  # Stable service name used by other components (e.g. connecting-worlds)
   name: service-christen
+  # Namespace is injected from values.yaml to support staged environments
   namespace: {{ .Values.namespace }}
   labels:
     app: chatbot-christen
 spec:
+  # Selector matches the labels of the chatbot Deployment pods
+  # enabling stable service discovery across rolling updates
   selector:
     app: chatbot-christen
   ports:
+    # Cluster-internal service port
     - protocol: TCP
       port: 80
+      # Target port maps to the container port defined in values.yaml
+      # allowing stage-specific port configuration
       targetPort: {{ .Values.chatbots.christen.port }}   # 8081
+  # ClusterIP exposes the service only inside the cluster,
+  # which is suitable for staged, internal microservice communication
   type: ClusterIP
 {{- end }}

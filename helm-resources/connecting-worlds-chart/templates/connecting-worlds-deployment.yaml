@@ -1,13 +1,25 @@
 {{- if .Values.connectingWorlds.enabled }}
+# Deployment for the connecting-worlds service.
+# Created conditionally via Helm to support staged environments.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  # Fixed deployment name; namespace separation distinguishes stages
   name: connecting-worlds
+  # Namespace is injected from stage-specific values.yaml
   namespace: {{ .Values.namespace }}
   labels:
     app: connecting-worlds
 spec:
-  replicas: 1
+  # Replica count chosen to support rolling updates without downtime
+  replicas: 2
+  # RollingUpdate strategy ensures staged and production deployments
+  # are updated without service interruption
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app: connecting-worlds
@@ -16,17 +28,23 @@ spec:
       labels:
         app: connecting-worlds
     spec:
+      # Secret used to pull images from the private container registry
       imagePullSecrets:
         - name: registry-secret
       volumes:
+        # Volume backed by a Helm-managed ConfigMap
+        # allowing stage-specific configuration without image rebuilds
         - name: config-volume
           configMap:
             name: connecting-worlds
       containers:
         - name: connecting-worlds
+          # Image is injected via values.yaml and can differ per stage
           image: {{ .Values.connectingWorlds.image }}
           ports:
             - containerPort: {{ .Values.connectingWorlds.port }}
+          # Resource requests and limits are defined centrally in values.yaml
+          # to keep the Helm template reusable across stages
           resources:
             requests:
               cpu: {{ .Values.resources.chatbot.requests.cpu }}
@@ -34,10 +52,14 @@ spec:
             limits:
               cpu: {{ .Values.resources.chatbot.limits.cpu }}
               memory: {{ .Values.resources.chatbot.limits.memory }}
+          # Environment variable tells the application where the staged
+          # configuration file from the ConfigMap is mounted
           env:
             - name: QUARKUS_CONFIG_LOCATIONS
               value: "/work/application.yaml"
           volumeMounts:
+            # Mounts the ConfigMap as a file inside the container,
+            # enabling dynamic, stage-specific configuration
             - name: config-volume
               mountPath: /work/application.yaml
               subPath: application.yaml
